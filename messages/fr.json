@@ -315,5 +315,54 @@
         "text": "Le constructeur par glisser-déposer a rendu facile pour moi la création d'une présence en ligne unique pour mes créations artisanales."
       }
     }
+  },
+  "auth": {
+    "login": {
+      "title": "Connectez-vous à votre compte",
+      "create_account": "Créer un nouveau compte",
+      "email_address": "Adresse e-mail",
+      "password": "Mot de passe",
+      "signing_in": "Connexion en cours...",
+      "sign_in": "Se connecter",
+      "forgot_password": "Mot de passe oublié?",
+      "resend_verification_email": "Renvoyer l'e-mail de vérification",
+      "sign_in_with_google": "Se connecter avec Google",
+      "or_continue_with": "Ou continuer avec"
+    },
+    "signup": {
+      "title": "Créer votre compte",
+      "already_have_account": "Vous avez déjà un compte?",
+      "sign_in": "Se connecter",
+      "full_name": "Nom complet",
+      "email_address": "Adresse e-mail",
+      "password": "Mot de passe",
+      "confirm_password": "Confirmer le mot de passe",
+      "creating_account": "Création du compte...",
+      "create_account": "Créer un compte",
+      "sign_in_with_google": "Se connecter avec Google"
+    },
+     "forgot_password": {
+      "forgot_password": "Mot de passe oublié?",
+      "enter_email": "Entrez votre adresse e-mail et nous vous enverrons un lien pour le réinitialiser.",
+      "check_email": "Vérifiez votre e-mail",
+      "back_to_login": "Retour à la connexion",
+      "error": "Quelque chose s'est mal passé. Veuillez réessayer.",
+      "sending": "Envoi…",
+      "send_reset_link": "Envoyer le lien de réinitialisation"
+    },
+    "reset_password": {
+      "checking_link": "Vérification du lien…",
+      "link_expired": "Lien expiré",
+      "link_expired_description": "Ce lien de réinitialisation de mot de passe est invalide ou a expiré.",
+      "request_new_link": "Demander un nouveau lien",
+      "password_updated": "Mot de passe mis à jour",
+      "redirecting_to_login": "Redirection vers la connexion…",
+      "choose_new_password": "Choisissez un nouveau mot de passe",
+      "new_password_placeholder": "Nouveau mot de passe",
+      "confirm_new_password_placeholder": "Confirmer le nouveau mot de passe",
+      "loading": "Chargement",
+      "updating": "Mise à jour…",
+      "update_password": "Mettre à jour le mot de passe"
+    }
   }
 }

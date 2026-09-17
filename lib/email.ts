@@ -191,3 +191,46 @@ export const sendVerificationEmail = async (email: string, token: string) => {
         html: emailHtml,
     })
 }
+
+export const sendPasswordResetEmail = async (email: string, token: string) => {
+  const resetLink = `${domain}/reset-password/${token}`;
+
+  const emailHtml = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <style>
+          body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: #4F46E5; color: white; padding: 20px; text-align: center; }
+          .content { background: #f9fafb; padding: 20px; }
+          .footer { text-align: center; padding: 20px; color: #6b7280; font-size: 14px; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1>Password Reset Request</h1>
+          </div>
+          <div class="content">
+            <p>Hi there,</p>
+            <p>You have requested to reset your password. Click the link below to proceed:</p>
+            <p><a href="${resetLink}" target="_blank">Reset Password</a></p>
+            <p>If you did not request this, please ignore this email.</p>
+          </div>
+          <div class="footer">
+            <p>Questions? Contact us at contact@baobuy.site</p>
+            <p>&copy; ${new Date().getFullYear()} Baobuy. All rights reserved.</p>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+
+  await transporter.sendMail({
+    from: "contact@baobuy.site",
+    to: email,
+    subject: "Password Reset Request",
+    html: emailHtml,
+  });
+};

@@ -65,6 +65,19 @@ model Authenticator {
   @@id([userId, credentialID])
 }
 
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
@@ -77,6 +90,7 @@ model User {
   shops     Shop[]
   accounts      Account[]
   sessions      Session[]
+  passwordResetTokens PasswordResetToken[]
   // Optional for WebAuthn support
   Authenticator Authenticator[]
 

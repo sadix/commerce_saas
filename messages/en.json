@@ -316,5 +316,55 @@
         "text": "The drag-and-drop builder made it easy for me to create a unique online presence for my handmade crafts."
       }
     }
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in to Your Account",
+      "create_account": "Create a new account",
+      "email_address": "Email Address",
+      "password": "Password",
+      "signing_in": "Signing in...",
+      "sign_in": "Sign in",
+      "forgot_password": "Forgot your password?",
+      "resend_verification_email": "Resend verification email",
+      "sign_in_with_google": "Sign in with Google",
+      "or_continue_with": "Or continue with"
+    },
+    "signup": {
+      "title": "Create Your Account",
+      "already_have_account": "Already have an account?",
+      "sign_in": "Sign in",
+      "full_name": "Full Name",
+      "email_address": "Email Address",
+      "password": "Password",
+      "confirm_password": "Confirm Password",
+      "creating_account": "Creating account...",
+      "create_account": "Create account",
+      "sign_in_with_google": "Sign in with Google"
+    },
+    "forgot_password": {
+      "forgot_password": "Forgot your password?",
+      "enter_email": "Enter your email and we'll send you a link to reset it.",
+      "check_email": "Check your email",
+      "back_to_login": "Back to login",
+      "error": "Something went wrong. Please try again.",
+      "sending": "Sending…",
+      "send_reset_link": "Send reset link"
+    },
+    "reset_password": {
+      "checking_link": "Checking link…",
+      "link_expired": "Link expired",
+      "link_expired_description": "This password reset link is invalid or has expired.",
+      "request_new_link": "Request a new link",
+      "password_updated": "Password updated",
+      "redirecting_to_login": "Redirecting you to login…",
+      "choose_new_password": "Choose a new password",
+      "new_password_placeholder": "New password",
+      "confirm_new_password_placeholder": "Confirm new password",
+      "loading": "Loading",
+      "updating": "Updating…",
+      "update_password": "Update password"
+    }
   }
+  
 }

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import {useTranslations} from 'next-intl';
 
 
 import {ResendVerificationEmailLink} from './ResendVerificationLink';
@@ -14,6 +15,13 @@ export function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showResendLink, setShowResendLink] = useState(false);
+
+  const t = useTranslations('auth.login');
+
+  const errorMessages: Record<string, string> = {
+    'Invalid email or password': t('invalid_email_or_password'),
+    'Please verify your email address before logging in.': t('verify_email'),
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,17 +60,17 @@ export function LoginForm() {
 
       {showResendLink && (
         <div className="bg-yellow-50 border border-yellow-200 text-yellow-600 px-4 py-3 rounded">
-          Resend verification email?{' '}
+          {t('resend_verification_email')}?{' '}
           {/* <ResendVerificationEmailLink email={email} /> */}
           <a href={`/login/resend-verification?email=${encodeURIComponent(email)}`} className="text-blue-600 hover:text-blue-500">
-            Resend verification email
+            {t('resend_verification_email')}
           </a>
         </div>
       )}
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-          Email address
+          {t('email_address')}
         </label>
         <input
           id="email"
@@ -76,7 +84,7 @@ export function LoginForm() {
 
       <div>
         <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-          Password
+          {t('password')}
         </label>
         <input
           id="password"
@@ -93,7 +101,8 @@ export function LoginForm() {
         disabled={loading}
         className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
       >
-        {loading ? 'Signing in...' : 'Sign in'}
+        {loading ? t('signing_in') : t('sign_in')}
+
       </button>
 
       <div className="relative">
@@ -101,7 +110,7 @@ export function LoginForm() {
           <div className="w-full border-t border-gray-300" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="px-2 bg-white text-gray-500">Or continue with</span>
+          <span className="px-2 bg-white text-gray-500"> {t('or_continue_with')} </span>
         </div>
       </div>
 
@@ -128,7 +137,7 @@ export function LoginForm() {
             d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
           />
         </svg>
-        Sign in with Google
+        {t('sign_in_with_google')}
       </button>
     </form>
   );

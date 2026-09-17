@@ -3,8 +3,10 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
+import { useTranslations } from 'next-intl';
 
 export function SignupForm() {
+  const t = useTranslations('auth.signup');
   const router = useRouter();
   const [formData, setFormData] = useState({
     name: '',
@@ -73,7 +75,7 @@ export function SignupForm() {
 
       <div>
         <label htmlFor="name" className="block text-sm font-medium text-gray-700">
-          Full Name
+          {t('full_name')}
         </label>
         <input
           id="name"
@@ -88,7 +90,7 @@ export function SignupForm() {
 
       <div>
         <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-          Email address
+          {t('email_address')}
         </label>
         <input
           id="email"
@@ -103,7 +105,7 @@ export function SignupForm() {
 
       <div>
         <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-          Password
+          {t('password')}
         </label>
         <input
           id="password"
@@ -118,7 +120,7 @@ export function SignupForm() {
 
       <div>
         <label htmlFor="confirmPassword" className="block text-sm font-medium text-gray-700">
-          Confirm Password
+          {t('confirm_password')}
         </label>
         <input
           id="confirmPassword"
@@ -136,7 +138,7 @@ export function SignupForm() {
         disabled={loading}
         className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
       >
-        {loading ? 'Creating account...' : 'Create account'}
+        {loading ? t('creating_account') : t('create_account')}
       </button>
       <button
               type="button"
@@ -161,7 +163,7 @@ export function SignupForm() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
                 />
               </svg>
-              Sign in with Google
+              {t('sign_in_with_google')}
             </button>
     </form>
   );
