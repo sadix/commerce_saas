@@ -87,6 +87,15 @@ export const authOptions: NextAuthOptions = {
       }
       return session;
     },
+    
+    async signIn({ user }: { user: { id: string } }) {
+      const u = await prisma.user.findUnique({
+        where: { id: user.id },
+        select: { isSuspended: true },
+      });
+      return !u?.isSuspended;
+    },
+
     /* async signIn({account,profile }){
       if(account?.provider == "google"){
         // Check if user exists in the database
@@ -109,6 +118,15 @@ export const authOptions: NextAuthOptions = {
       }
       return false;
     } */
+  },
+  events: {
+    // Feeds the admin app's "Login activity" + "Last login" + "Logins (24h)".
+    async signIn({ user }: { user: { id: string } }) {
+      await prisma.$transaction([
+        prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } }),
+        prisma.loginEvent.create({ data: { userId: user.id } }),
+      ]);
+    },
   },
 };
 

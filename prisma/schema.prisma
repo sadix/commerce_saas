@@ -94,7 +94,36 @@ model User {
   // Optional for WebAuthn support
   Authenticator Authenticator[]
 
+  isSuspended Boolean      @default(false)
+  lastLoginAt DateTime?
+  loginEvents LoginEvent[]
+
   subscription Subscription?
+}
+
+// Written by the main app on every successful owner sign-in; read by the admin app.
+model LoginEvent {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([createdAt])
+}
+
+// Written by the admin app only. No relations on purpose, so audit rows survive any deletion.
+model AuditLog {
+  id         String   @id @default(cuid())
+  adminEmail String
+  action     String   // UPDATE | DELETE
+  resource   String   // users | shops | products ...
+  targetId   String?
+  changes    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([resource, targetId])
 }
 
 model Shop {
