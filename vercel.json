@@ -1,4 +1,4 @@
 {
-  "crons": [{ "path": "/api/cron/senepay-renewals", "schedule": "0 6 * * *" }, { "path": "/api/cron/pawapay-reconcile", "schedule": "*/5 * * * *" }]
+  "crons": [{ "path": "/api/cron/senepay-renewals", "schedule": "0 6 * * *" }, { "path": "/api/cron/pawapay-reconcile", "schedule": "0 6 * * *" }]
 }
 
