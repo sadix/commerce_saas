@@ -73,10 +73,10 @@ export function OrdersManager({ orders: initialOrders, shopId }: any) {
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className=" resize-x px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                 {t('order_list.order_name')}
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className=" resize-x px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                 {t('order_list.order_customer')}
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
@@ -85,6 +85,12 @@ export function OrdersManager({ orders: initialOrders, shopId }: any) {
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                 {t('order_list.order_items')}
               </th>
+              {/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                {t('order_list.order_subtotal')}
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                {t('order_list.order_delivery')}
+              </th> */}
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
                 {t('order_list.order_total')}
               </th>
@@ -114,6 +120,12 @@ export function OrdersManager({ orders: initialOrders, shopId }: any) {
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                   {order._count.items} items
                 </td>
+                {/* <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {order.subtotal.toFixed(2)} FCFA
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {order.deliveryFee.toFixed(2)} FCFA - {order.deliveryZoneName || 'No Zone'}
+                </td> */}
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                   FCFA {order.total.toFixed(2)}
                 </td>
@@ -248,8 +260,8 @@ function OrderDetailModal({ order, onClose, shopId }: any) {
               <span>FCFA {order.subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between mb-2">
-              <span>Shipping</span>
-              <span>FCFA {order.shipping.toFixed(2)}</span>
+              <span>Delivery</span>
+              <span>FCFA {order.deliveryFee.toFixed(2)} - {order.deliveryZoneName || 'No Zone'}</span>
             </div>
             <div className="flex justify-between mb-2">
               <span>Tax</span>

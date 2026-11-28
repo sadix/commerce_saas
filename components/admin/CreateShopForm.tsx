@@ -31,6 +31,15 @@ export function CreateShopForm() {
         [name]: value,
       });
     }
+
+    //prevent invalid characters in subdomain
+    if (name === 'subdomain') {
+      const validSubdomain = value.replace(/[^a-z0-9-]/g, '');
+      setFormData({
+        ...formData,
+        subdomain: validSubdomain,
+      });
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {

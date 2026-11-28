@@ -11,7 +11,8 @@ import {
   Palette, 
   Settings,
   LayoutDashboard,
-  User
+  User,
+  Truck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {useTranslations} from 'next-intl';
@@ -55,7 +56,11 @@ export function ShopSidebar({ shopId }: ShopSidebarProps) {
       href: `/dashboard/shop/${shopId}/orders`,
       icon: Package,
     },
-    
+    {
+      name: t('delivery_zones'),
+      href: `/dashboard/shop/${shopId}/delivery-zones`,
+      icon: Truck,
+    },
     {
       name: t('theme'),
       href: `/dashboard/shop/${shopId}/theme`,

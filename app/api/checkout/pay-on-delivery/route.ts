@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import Stripe from 'stripe';
 import { es } from 'zod/v4/locales';
+import { resolveDeliveryFee, DeliveryZoneError } from '@/lib/delivery';
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
   apiVersion: '2025-12-15.clover',
@@ -10,7 +11,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { customerId, addressId, items } = body;
+    const { customerId, addressId, items, deliveryZoneId } = body;
 
     // Get customer and address
     const customer = await prisma.customer.findUnique({
@@ -28,6 +29,20 @@ export async function POST(request: Request) {
       sum + (item.price * item.quantity), 0
     );
     const tax = 0; // Implement tax calculation
+
+
+    //delivery fee calculation
+    let delivery;
+    if(deliveryZoneId) {
+    try {
+      delivery = await resolveDeliveryFee(customer.shopId, deliveryZoneId, subtotal);
+    } catch (err) {
+      if (err instanceof DeliveryZoneError) {
+        return NextResponse.json({ error: err.message }, { status: 400 });
+      }
+      throw err;
+    }
+    }
     const shipping = 0; // Implement shipping calculation
     const total = subtotal + tax + shipping;
 
@@ -45,7 +60,6 @@ export async function POST(request: Request) {
         subtotal,
         tax,
         shipping,
-        total,
         paymentStatus: 'pending',
         items: {
           create: items.map((item: any) => ({
@@ -57,6 +71,10 @@ export async function POST(request: Request) {
             price: item.price,
           })),
         },
+        deliveryZoneId: delivery?.zone?.id ?? null,
+        deliveryZoneName: delivery?.zone?.name ?? null, // snapshot
+        deliveryFee: delivery?.fee,                     // snapshot
+        total: subtotal + (delivery?.fee || 0),
       },
     });
 

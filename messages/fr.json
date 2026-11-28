@@ -23,7 +23,8 @@
         "pages": "Pages",
         "products": "Produits",
         "theme": "Thèmes",
-        "settings": "Paramètres"
+        "settings": "Paramètres",
+        "delivery_zones": "Zones de livraison"
       }
     },
     "shop_overview": {
@@ -206,6 +207,8 @@
           "order_customer":"Client",
           "order_date":"Commandes",
           "order_items":"Total Dépensé",
+          "order_subtotal":"Sous-total",
+          "order_delivery":"Livraison",
           "order_total":"Total",
           "order_status":"Etat",
           "order_actions":"Actions",

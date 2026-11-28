@@ -10,6 +10,8 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { CreditCard, Truck, MapPin } from 'lucide-react';
 import { rootDomain,protocol  } from '@/lib/utils';
+import { CheckoutZone , DeliveryZoneSelector } from '@/components/storefront/DeliveryZoneSelector';
+import { computeZoneFee, amountUntilFree } from '@/lib/delivery-pricing';
 
 //const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '');
 export default function CheckoutPage() {
@@ -19,6 +21,10 @@ export default function CheckoutPage() {
   const [addresses, setAddresses] = useState<any[]>([]);
   const [selectedAddress, setSelectedAddress] = useState<string>('');
   const [showAddressForm, setShowAddressForm] = useState(false);
+
+  const [zone, setZone] = useState<CheckoutZone | null>(null);
+  const [hasZones, setHasZones] = useState(false);
+  const [totalWithShipping, setTotalWithShipping] = useState(total);
 
   //console.log('showAddressForm:', showAddressForm);
 
@@ -70,6 +76,9 @@ export default function CheckoutPage() {
       </div>
     </div>);
   }
+
+  const selectedFee = zone ? computeZoneFee(zone, total) : 0;
+  const totalOrder = total + selectedFee;
 
   return (  
     <div className="min-h-screen bg-gray-50 py-8">
@@ -157,6 +166,14 @@ export default function CheckoutPage() {
               )}
             </div>
 
+            <DeliveryZoneSelector
+              shopId="cmqsc91j80000cww0h6o8r1qs"
+              subtotal={total}
+              selectedZoneId={zone?.id ?? null}
+              onSelect={setZone}
+              onZonesLoaded={setHasZones}
+            />
+
             {/* Payment Method */}
             <div className="bg-white rounded-lg shadow p-6">
               <div className="flex items-center gap-2 mb-4">
@@ -180,7 +197,7 @@ export default function CheckoutPage() {
               {/* Alternative Wave Mobile Payment */}
               {/* {selectedAddress && wavemobilePaymentForm(customer!.id, selectedAddress, total, items)} */} 
               {/* <WavemobilePaymentForm customerId={customer!.id} addressId={selectedAddress} total={total} subdomain={subdomain} items={items} /> */}
-              {selectedAddress && ( <PayOnDeliveryForm customerId ={customer!.id} addressId = {selectedAddress} total={total} items={items} subdomain={subdomain} onSuccess ={ () => { clearCart(); router.push(`/account?tab=orders`); } } /> )}
+              {selectedAddress && ( <PayOnDeliveryForm customerId ={customer!.id} addressId = {selectedAddress} deliveryZoneId={zone?.id ?? null} total={totalOrder} items={items} subdomain={subdomain} onSuccess ={ () => { clearCart(); router.push(`/account?tab=orders`); } } /> )}
 
             </div>
           </div>
@@ -208,7 +225,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>Shipping</span>
-                  <span>Free</span>
+                  <span>FCFA {zone ? (selectedFee === 0 ? 'Gratuit' : (selectedFee).toFixed(2)) : '—'}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>Tax</span>
@@ -216,7 +233,7 @@ export default function CheckoutPage() {
                 </div>
                 <div className="border-t pt-2 flex justify-between font-bold text-lg">
                   <span>Total</span>
-                  <span>FCFA {total.toFixed(2)}</span>
+                  <span>FCFA {totalOrder.toFixed(2)}</span>
                 </div>
               </div>
             </div>
@@ -579,7 +596,7 @@ function WavemobilePaymentFormWOApi({ customerId, addressId, total, items, subdo
   );
 } 
 
-function PayOnDeliveryForm({ customerId, addressId, total, items, subdomain, onSuccess }: any) {
+function PayOnDeliveryForm({ customerId, addressId, total, items, subdomain, deliveryZoneId, onSuccess }: any) {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -603,6 +620,7 @@ function PayOnDeliveryForm({ customerId, addressId, total, items, subdomain, onS
         body: JSON.stringify({
           customerId,
           addressId,
+          deliveryZoneId,
           items,
         }),
       });

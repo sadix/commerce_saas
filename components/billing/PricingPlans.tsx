@@ -7,6 +7,7 @@ import { PLANS, PlanTier, PLAN_ORDER } from '@/lib/plans';
 
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
+import { PawaPayButton } from './PawaPayButton';
 
 
 
@@ -112,6 +113,7 @@ export   function PricingPlans({ currentPlan = 'FREE', loggedIn }: PricingPlansP
                     Wave / Orange Money
                   </button>
                 )}
+                <PawaPayButton plan={tier} periodMonths={1} />
           </div>
           <button
             onClick={() => setIsOpen(false)}
